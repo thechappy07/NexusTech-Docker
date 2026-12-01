@@ -1,0 +1,39 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Credenciales y tokens
+**/credentials.json
+**/client_secret*.json
+**/token.json
+**/tokens.json
+**/*.pem
+**/*.key
+
+# Dependencias
+vendor/
+
+# Base de datos y respaldos
+datos_mysql/
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Archivos de prueba
+src/prueba*.php
+src/index_prueba.php
+# Credenciales de Gmail
+**/credentials.json
+**/gmail_token.json
+**/*token*.json
+**/client_secret*.json
+# Credenciales privadas de Gmail
+secretos/

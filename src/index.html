@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusTech - Plataforma de Innovación y Registro</title>
+  
+  <!-- Material Icons Font -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Google Fonts: Inter / Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Materialize CSS CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <style>
+    :root {
+      --primary-color: #00897b;
+      --primary-dark: #004d40;
+      --primary-light: #4ebaaa;
+      --accent-color: #26a69a;
+      --text-dark: #263238;
+      --bg-light: #f8fafc;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      --card-shadow-hover: 0 20px 30px -10px rgba(0, 137, 123, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    main {
+      flex: 1 0 auto;
+    }
+
+    /* Navbar Custom Styles */
+    .nav-wrapper {
+      background: linear-gradient(135deg, #004d40 0%, #00897b 100%);
+      padding: 0 1.5rem;
+    }
+
+    .brand-logo {
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex !important;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo i {
+      margin-right: 0 !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, rgba(0, 77, 64, 0.95) 0%, rgba(0, 137, 123, 0.9) 100%),
+                  url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 5rem 1rem 4.5rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-weight: 800;
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 2.2rem;
+      max-width: 650px;
+    }
+
+    /* Cards & Features */
+    .feature-card {
+      border-radius: 16px !important;
+      transition: all 0.3s ease;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      height: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .feature-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: rgba(0, 137, 123, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-icon-wrapper i {
+      font-size: 2rem;
+      color: var(--primary-color);
+    }
+
+    /* Custom Form Styling */
+    .form-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(0, 137, 123, 0.12);
+    }
+
+    .input-field input[type=text]:focus + label,
+    .input-field input[type=email]:focus + label,
+    .input-field input[type=tel]:focus + label,
+    .input-field textarea:focus + label {
+      color: var(--primary-color) !important;
+    }
+
+    .input-field input[type=text]:focus,
+    .input-field input[type=email]:focus,
+    .input-field input[type=tel]:focus,
+    .input-field textarea:focus {
+      border-bottom: 2px solid var(--primary-color) !important;
+      box-shadow: 0 1px 0 0 var(--primary-color) !important;
+    }
+
+    .dropdown-content li > a, .dropdown-content li > span {
+      color: var(--primary-color);
+    }
+
+    /* Table & Registrations List */
+    .records-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table.striped > tbody > tr:nth-child(odd) {
+      background-color: #f7fafc;
+    }
+
+    .badge-role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .badge-dev { background: #e0f2fe; color: #0369a1; }
+    .badge-des { background: #fdf2f8; color: #be185d; }
+    .badge-pm  { background: #fef3c7; color: #b45309; }
+    .badge-qa  { background: #ede9fe; color: #6d28d9; }
+    .badge-def { background: #e2e8f0; color: #475569; }
+
+    .action-btn {
+      cursor: pointer;
+      margin: 0 4px;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-btn:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .edit-btn { color: #0288d1; }
+    .delete-btn { color: #e53935; }
+
+    /* Modal styling */
+    .modal {
+      border-radius: 16px;
+      max-width: 580px;
+      overflow-y: visible;
+    }
+
+    .modal .modal-content {
+      padding: 2rem 2.2rem 1rem;
+    }
+
+    /* Toast style override */
+    #toast-container {
+      bottom: 24px !important;
+      right: 24px !important;
+      left: auto !important;
+    }
+
+    .toast {
+      border-radius: 8px !important;
+      font-weight: 500;
+    }
+
+    /* Footer styling */
+    footer.page-footer {
+      background: #1e293b;
+      padding-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="navbar-fixed">
+      <nav class="elevation-1">
+        <div class="nav-wrapper container">
+          <a href="#hero" class="brand-logo">
+            <i class="material-icons">all_inclusive</i>NexusTech
+          </a>
+          <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+          <ul class="right hide-on-med-and-down">
+            <li><a href="#hero" class="waves-effect">Inicio</a></li>
+            <li><a href="#beneficios" class="waves-effect">Beneficios</a></li>
+            <li><a href="#registro" class="waves-effect">Registro</a></li>
+            <li><a href="#usuarios" class="waves-effect">Registrados</a></li>
+            <li>
+              <a href="#registro" class="btn white teal-text text-darken-2 waves-effect waves-teal z-depth-1" style="font-weight: 600; border-radius: 24px; margin-left: 10px;">
+                <i class="material-icons left">how_to_reg</i>Comenzar
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <ul class="sidenav" id="mobile-nav">
+      <li class="teal darken-2 white-text" style="padding: 1.5rem 1rem;">
+        <h5>NexusTech</h5>
+        <p class="m-0" style="font-size: 0.85rem; opacity: 0.85;">Gestión inteligente de participantes</p>
+      </li>
+      <li><a href="#hero" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+      <li><a href="#beneficios" class="sidenav-close"><i class="material-icons">star</i>Beneficios</a></li>
+      <li><a href="#registro" class="sidenav-close"><i class="material-icons">person_add</i>Registro</a></li>
+      <li><a href="#usuarios" class="sidenav-close"><i class="material-icons">group</i>Usuarios Registrados</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="row" style="margin-bottom: 0;">
+          <div class="col s12 m10 l8">
+            <div class="hero-badge">
+              <i class="material-icons left" style="font-size: 1.1rem; margin-right: 6px;">verified</i> Edición 2026 Abierta
+            </div>
+            <h1 class="hero-title">Impulsa tu carrera tecnológica con NexusTech</h1>
+            <p class="hero-subtitle">
+              Súmate a la red más vibrante de profesionales digitales. Inscríbete en segundos; todos tus datos quedan guardados y listos para ser administrados en tiempo real.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="#registro" class="btn-large white teal-text text-darken-3 waves-effect waves-light font-weight-bold" style="border-radius: 30px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.2);">
+                <i class="material-icons right">arrow_forward</i>Registrarme Ahora
+              </a>
+              <a href="#usuarios" class="btn-large transparent white-text waves-effect waves-light" style="border: 2px solid white; border-radius: 30px; font-weight: 600;">
+                <i class="material-icons left">visibility</i>Ver Registros
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section" style="padding: 4.5rem 0 3.5rem;">
+      <div class="container">
+        <div class="center-align" style="margin-bottom: 3.5rem;">
+          <span class="teal-text text-darken-2" style="font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;">Ventajas Clave</span>
+          <h3 style="font-weight: 800; margin-top: 6px; font-size: 2.3rem;">¿Por qué registrarte hoy?</h3>
+          <p class="grey-text text-darken-1" style="max-width: 600px; margin: 0 auto;">Diseñado para simplificar el flujo de trabajo de inscripciones con total control de tus registros locales.</p>
+        </div>
+
+        <div class="row">
+          <div class="col s12 m4">
+            <div class="card feature-card">
+              <div class="card-content">
+                <div class="feature-icon-wrapper">
+                  <i class="material-icons">storage</i>
+                </div>
+                <h5 style="font-weight: 700; font-size: 1.25rem;">Persistencia Local</h5>
+                <p class="grey-text text-darken-1">Los datos se guardan instantáneamente en tu navegador mediante <code>LocalStorage</code>, sin pérdida de información al refrescar.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col s12 m4">
+            <div class="card feature-card">
+              <div class="card-content">
+                <div class="feature-icon-wrapper">
+                  <i class="material-icons">tune</i>
+                </div>
+                <h5 style="font-weight: 700; font-size: 1.25rem;">Gestión CRUD Completa</h5>
+                <p class="grey-text text-darken-1">Agrega, visualiza, filtra, edita detalles y borra registros con confirmación rápida y soporte para borrado masivo seguro.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col s12 m4">
+            <div class="card feature-card">
+              <div class="card-content">
+                <div class="feature-icon-wrapper">
+                  <i class="material-icons">devices</i>
+                </div>
+                <h5 style="font-weight: 700; font-size: 1.25rem;">100% Responsivo</h5>
+                <p class="grey-text text-darken-1">Diseñado bajo los estándares de Material Design para brindar una experiencia impecable en smartphones, tablets y pantallas de escritorio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="registro" class="section" style="padding: 3rem 0; background-color: #f1f5f9;">
+      <div class="container">
+        <div class="row">
+          <div class="col s12 l10 offset-l1">
+            <div class="form-card">
+              <div class="row" style="margin-bottom: 1.5rem;">
+                <div class="col s12 center-align">
+                  <span class="teal-text text-darken-2" style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Formulario de Entrada</span>
+                  <h4 style="font-weight: 800; margin: 4px 0 10px; font-size: 2rem;">Crea tu Cuenta</h4>
+                  <p class="grey-text text-darken-1">Completa los datos requeridos para ser añadido a la base de datos de talentos.</p>
+                </div>
+              </div>
+
+              <form id="registrationForm" novalidate>
+                <div class="row">
+                  <!-- Nombre Completo -->
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix teal-text">person</i>
+                    <input id="fullName" type="text" required class="validate">
+                    <label for="fullName">Nombre Completo *</label>
+                    <span class="helper-text" data-error="Por favor, ingresa tu nombre completo"></span>
+                  </div>
+
+                  <!-- Correo Electrónico -->
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix teal-text">email</i>
+                    <input id="email" type="email" required class="validate">
+                    <label for="email">Correo Electrónico *</label>
+                    <span class="helper-text" data-error="Ingresa un correo electrónico válido"></span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <!-- Teléfono -->
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix teal-text">phone</i>
+                    <input id="phone" type="tel" required class="validate">
+                    <label for="phone">Teléfono / WhatsApp *</label>
+                    <span class="helper-text" data-error="Ingresa un número telefónico"></span>
+                  </div>
+
+                  <!-- Rol o Especialidad -->
+                  <div class="input-field col s12 m6">
+                    <i class="material-icons prefix teal-text">work</i>
+                    <select id="role" required>
+                      <option value="" disabled selected>Elige tu especialidad</option>
+                      <option value="Desarrollador Web / Móvil">Desarrollador Web / Móvil</option>
+                      <option value="Diseñador UI / UX">Diseñador UI / UX</option>
+                      <option value="Product Manager">Product Manager</option>
+                      <option value="QA / Software Tester">QA / Software Tester</option>
+                      <option value="Data Scientist / AI">Data Scientist / AI</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                    <label>Especialidad Principal *</label>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <!-- Mensaje o Notas -->
+                  <div class="input-field col s12">
+                    <i class="material-icons prefix teal-text">chat</i>
+                    <textarea id="notes" class="materialize-textarea" data-length="200" placeholder="Cuéntanos brevemente sobre tus metas o proyectos..."></textarea>
+                    <label for="notes">Notas o Biografía Corta</label>
+                  </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="row center-align" style="margin-bottom: 0; margin-top: 1rem;">
+                  <button type="submit" class="btn-large teal darken-2 waves-effect waves-light" style="border-radius: 30px; font-weight: 700; padding: 0 2.5rem;">
+                    <i class="material-icons right">save</i>Guardar Registro
+                  </button>
+                  <button type="reset" class="btn-large btn-flat waves-effect grey-text text-darken-1" style="border-radius: 30px; margin-left: 10px;">
+                    <i class="material-icons left">clear</i>Limpiar Campos
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="usuarios" class="section" style="padding: 4.5rem 0;">
+      <div class="container">
+        <div class="row valign-wrapper" style="margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <div class="col s12 m7">
+            <h3 style="font-weight: 800; margin: 0; font-size: 2.1rem;">Usuarios Registrados</h3>
+            <p class="grey-text text-darken-1" style="margin: 6px 0 0;">
+              Total de registros almacenados: <strong id="recordsCount" class="teal-text text-darken-2">0</strong>
+            </p>
+          </div>
+          <div class="col s12 m5 right-align" style="margin-top: 1rem;">
+            <button id="clearAllBtn" class="btn-small red lighten-1 waves-effect waves-light" style="border-radius: 20px; font-weight: 600;">
+              <i class="material-icons left">delete_sweep</i>Vaciar Todo
+            </button>
+          </div>
+        </div>
+
+        <div class="records-card">
+          <!-- Buscador y filtro -->
+          <div class="row" style="margin-bottom: 1rem;">
+            <div class="input-field col s12 m8">
+              <i class="material-icons prefix grey-text">search</i>
+              <input id="searchInput" type="text" placeholder="Buscar por nombre, email o especialidad...">
+              <label for="searchInput" class="active">Buscar participantes</label>
+            </div>
+            <div class="input-field col s12 m4">
+              <select id="roleFilter">
+                <option value="ALL">Todas las especialidades</option>
+                <option value="Desarrollador Web / Móvil">Desarrollador Web / Móvil</option>
+                <option value="Diseñador UI / UX">Diseñador UI / UX</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="QA / Software Tester">QA / Software Tester</option>
+                <option value="Data Scientist / AI">Data Scientist / AI</option>
+                <option value="Otro">Otro</option>
+              </select>
+              <label>Filtrar por rol</label>
+            </div>
+          </div>
+
+          <!-- Tabla de Datos -->
+          <div class="table-container">
+            <table class="striped highlight responsive-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Contacto</th>
+                  <th>Especialidad</th>
+                  <th>Notas</th>
+                  <th>Fecha</th>
+                  <th class="center-align">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody">
+                <!-- Se llena dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Estado vacío -->
+          <div id="emptyState" class="center-align" style="display: none; padding: 3rem 1rem;">
+            <i class="material-icons teal-text text-lighten-3" style="font-size: 4.5rem;">inbox</i>
+            <h5 style="font-weight: 700; color: #64748b;">No hay registros encontrados</h5>
+            <p class="grey-text" style="max-width: 450px; margin: 8px auto 1.5rem;">
+              Actualmente no tienes registros en LocalStorage que coincidan con tu búsqueda. Añade tu primer registro con el formulario de arriba.
+            </p>
+            <a href="#registro" class="btn teal darken-1 waves-effect waves-light" style="border-radius: 20px;">
+              <i class="material-icons left">add</i>Crear Primer Registro
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="valign-wrapper" style="margin-bottom: 1.25rem;">
+        <i class="material-icons teal-text text-darken-2 left" style="font-size: 1.8rem; margin-right: 10px;">edit_note</i>
+        <h5 style="margin: 0; font-weight: 700;">Editar Registro</h5>
+      </div>
+      <p class="grey-text text-darken-1" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Modifica los campos que requieras actualizar en el almacenamiento local.</p>
+
+      <form id="editForm">
+        <input type="hidden" id="editRecordId">
+        
+        <div class="row">
+          <div class="input-field col s12">
+            <input id="editFullName" type="text" required>
+            <label for="editFullName" class="active">Nombre Completo *</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input id="editEmail" type="email" required>
+            <label for="editEmail" class="active">Correo Electrónico *</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input id="editPhone" type="tel" required>
+            <label for="editPhone" class="active">Teléfono *</label>
+          </div>
+          <div class="input-field col s12">
+            <select id="editRole" required>
+              <option value="" disabled>Selecciona Especialidad</option>
+              <option value="Desarrollador Web / Móvil">Desarrollador Web / Móvil</option>
+              <option value="Diseñador UI / UX">Diseñador UI / UX</option>
+              <option value="Product Manager">Product Manager</option>
+              <option value="QA / Software Tester">QA / Software Tester</option>
+              <option value="Data Scientist / AI">Data Scientist / AI</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <label>Especialidad</label>
+          </div>
+          <div class="input-field col s12">
+            <textarea id="editNotes" class="materialize-textarea"></textarea>
+            <label for="editNotes" class="active">Notas</label>
+          </div>
+        </div>
+        
+        <div class="modal-footer" style="padding: 0; background: transparent; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="modal-close btn-flat grey-text text-darken-1 waves-effect">Cancelar</button>
+          <button type="submit" class="btn teal darken-2 waves-effect waves-light" style="border-radius: 20px;">
+            <i class="material-icons left">save</i>Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h5 id="confirmModalTitle" style="font-weight: 700; color: #b71c1c;">Confirmación Requerida</h5>
+      <p id="confirmModalMessage" class="grey-text text-darken-2" style="margin-top: 1rem; font-size: 1rem;"></p>
+    </div>
+    <div class="modal-footer" style="background-color: #f8fafc; padding: 0.75rem 1.5rem; display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="modal-close btn-flat grey-text text-darken-1 waves-effect">Cancelar</button>
+      <button type="button" id="confirmActionBtn" class="btn red waves-effect waves-light" style="border-radius: 20px;">Confirmar</button>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col l6 s12">
+          <h5 class="white-text" style="font-weight: 700;">NexusTech Landing</h5>
+          <p class="grey-text text-lighten-4">
+            Demostración funcional de arquitectura CRUD front-end moderna impulsada con Materialize CSS y LocalStorage nativo. Sin dependencias externas pesadas.
+          </p>
+        </div>
+        <div class="col l4 offset-l2 s12">
+          <h5 class="white-text" style="font-weight: 600;">Navegación</h5>
+          <ul>
+            <li><a class="grey-text text-lighten-3" href="#hero">Inicio</a></li>
+            <li><a class="grey-text text-lighten-3" href="#beneficios">Beneficios</a></li>
+            <li><a class="grey-text text-lighten-3" href="#registro">Registro</a></li>
+            <li><a class="grey-text text-lighten-3" href="#usuarios">Listado de Usuarios</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright" style="background-color: #0f172a;">
+      <div class="container center-align">
+        © 2026 NexusTech - Desarrollado con Materialize CSS & MySQL
+      </div>
+    </div>
+  </footer>
+
+  <!-- Materialize JavaScript CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <script>
+    // LocalStorage Key
+    const STORAGE_KEY = 'nexustech_registered_users';
+
+    // Global references for Materialize instances
+    let editModalInstance = null;
+    let confirmModalInstance = null;
+    let pendingConfirmAction = null;
+
+    // Wait for DOM to finish loading
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Sidenav
+      const sidenavElems = document.querySelectorAll('.sidenav');
+      M.Sidenav.init(sidenavElems);
+
+      // Initialize Selects
+      const selectElems = document.querySelectorAll('select');
+      M.FormSelect.init(selectElems);
+
+      // Initialize Character Counter
+      const charCounterElems = document.querySelectorAll('textarea[data-length]');
+      M.CharacterCounter.init(charCounterElems);
+
+      // Initialize Modals
+      const modalElems = document.querySelectorAll('.modal');
+      M.Modal.init(modalElems, { dismissible: true });
+
+      editModalInstance = M.Modal.getInstance(document.getElementById('editModal'));
+      confirmModalInstance = M.Modal.getInstance(document.getElementById('confirmModal'));
+
+      // Populate sample data if storage is completely clean
+      initializeSampleData();
+
+      // Render initial records
+      renderRecords();
+
+      // Bind all Event Listeners
+      setupEventListeners();
+    });
+
+    function getStoredRecords() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      } catch (err) {
+        console.error('Error reading localStorage:', err);
+        return [];
+      }
+    }
+
+    function saveStoredRecords(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (err) {
+        console.error('Error saving to localStorage:', err);
+        showToast('Error al guardar en el almacenamiento local', 'red');
+      }
+    }
+
+    function showToast(message, colorClass = 'teal darken-1') {
+      M.toast({
+        html: `<span>${message}</span>`,
+        classes: `${colorClass} white-text rounded`,
+        displayLength: 3500
+      });
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getRoleBadgeClass(role) {
+      if (role.includes('Desarrollador')) return 'badge-dev';
+      if (role.includes('Diseñador')) return 'badge-des';
+      if (role.includes('Product')) return 'badge-pm';
+      if (role.includes('QA')) return 'badge-qa';
+      return 'badge-def';
+    }
+
+    // Registros cargados actualmente desde MySQL
+    let currentRecords = [];
+
+    // Se conserva para no alterar la inicialización original; los datos de ejemplo ya no se usan.
+    function initializeSampleData() {}
+
+    async function renderRecords() {
+      const tbody = document.getElementById('recordsTableBody');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('recordsCount');
+      const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+      const roleFilterVal = document.getElementById('roleFilter').value;
+
+      try {
+        const respuesta = await fetch('listar.php', { cache: 'no-store' });
+        const resultado = await respuesta.json();
+        if (!resultado.ok) throw new Error(resultado.mensaje || 'No se pudieron cargar los registros');
+
+        currentRecords = Array.isArray(resultado.registros) ? resultado.registros : [];
+
+        const filtered = currentRecords.filter(item => {
+          const matchesSearch =
+            String(item.fullName || '').toLowerCase().includes(searchVal) ||
+            String(item.email || '').toLowerCase().includes(searchVal) ||
+            String(item.role || '').toLowerCase().includes(searchVal) ||
+            String(item.notes || '').toLowerCase().includes(searchVal);
+          const matchesRole = roleFilterVal === 'ALL' || item.role === roleFilterVal;
+          return matchesSearch && matchesRole;
+        });
+
+        countEl.innerText = `${filtered.length} de ${currentRecords.length}`;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        let htmlRows = '';
+
+        filtered.forEach((rec, index) => {
+          const badgeClass = getRoleBadgeClass(rec.role || '');
+          htmlRows += `
+            <tr>
+              <td><strong>${index + 1}</strong></td>
+              <td><div style="font-weight: 600;">${escapeHtml(String(rec.fullName || ''))}</div></td>
+              <td>
+                <div style="font-size: 0.9rem;">${escapeHtml(String(rec.email || ''))}</div>
+                <small class="grey-text">${escapeHtml(String(rec.phone || ''))}</small>
+              </td>
+              <td><span class="badge-role ${badgeClass}">${escapeHtml(String(rec.role || ''))}</span></td>
+              <td style="max-width: 220px;">
+                <span class="grey-text text-darken-2" style="font-size: 0.85rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;" title="${escapeHtml(String(rec.notes || 'Sin notas'))}">
+                  ${rec.notes ? escapeHtml(String(rec.notes)) : '<em class="grey-text">Sin notas</em>'}
+                </span>
+              </td>
+              <td><small class="grey-text">${escapeHtml(String(rec.createdAt || 'Reciente'))}</small></td>
+              <td class="center-align" style="white-space: nowrap;">
+                <button class="action-btn edit-btn waves-effect" title="Editar participante" onclick="openEditModal(${Number(rec.id)})">
+                  <i class="material-icons">edit</i>
+                </button>
+                <button class="action-btn delete-btn waves-effect" title="Eliminar participante" onclick="confirmDeleteRecord(${Number(rec.id)})">
+                  <i class="material-icons">delete</i>
+                </button>
+              </td>
+            </tr>`;
+        });
+
+        tbody.innerHTML = htmlRows;
+      } catch (error) {
+        console.error(error);
+        currentRecords = [];
+        tbody.innerHTML = '';
+        countEl.innerText = '0 de 0';
+        emptyState.style.display = 'block';
+        showToast('No se pudieron cargar los registros de MySQL', 'red');
+      }
+    }
+
+    function setupEventListeners() {
+      document.getElementById('registrationForm').addEventListener('submit', handleAddRecord);
+      document.getElementById('searchInput').addEventListener('input', renderRecords);
+      document.getElementById('roleFilter').addEventListener('change', renderRecords);
+      document.getElementById('editForm').addEventListener('submit', handleUpdateRecord);
+      document.getElementById('clearAllBtn').addEventListener('click', confirmClearAll);
+
+      document.getElementById('confirmActionBtn').addEventListener('click', async () => {
+        if (typeof pendingConfirmAction === 'function') {
+          const action = pendingConfirmAction;
+          pendingConfirmAction = null;
+          confirmModalInstance.close();
+          await action();
+        } else {
+          confirmModalInstance.close();
+        }
+      });
+    }
+
+    async function handleAddRecord(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const role = document.getElementById('role').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!fullName || !email || !phone || !role) {
+        showToast('Completa todos los campos obligatorios', 'amber darken-3');
+        return;
+      }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        showToast('Escribe un correo electrónico válido', 'amber darken-3');
+        return;
+      }
+
+      const datos = new FormData();
+      datos.append('nombre', fullName);
+      datos.append('correo', email);
+      datos.append('telefono', phone);
+      datos.append('especialidad', role);
+      datos.append('notas', notes);
+
+      try {
+        const respuesta = await fetch('guardar.php', { method: 'POST', body: datos });
+        const resultado = await respuesta.json();
+        if (!resultado.ok) {
+          showToast(resultado.mensaje || 'Error al guardar el registro', 'red');
+          return;
+        }
+
+        e.target.reset();
+        M.FormSelect.init(document.querySelectorAll('select'));
+        M.updateTextFields();
+        await renderRecords();
+        showToast(`¡Registro de <b>${escapeHtml(fullName)}</b> guardado en MySQL!`, 'teal darken-1');
+
+        const recordsSection = document.getElementById('usuarios');
+        if (recordsSection) recordsSection.scrollIntoView({ behavior: 'smooth' });
+      } catch (error) {
+        console.error(error);
+        showToast('Error de comunicación con el servidor', 'red');
+      }
+    }
+
+    window.openEditModal = function(id) {
+      const record = currentRecords.find(item => Number(item.id) === Number(id));
+      if (!record) {
+        showToast('Registro no encontrado', 'red');
+        return;
+      }
+
+      document.getElementById('editRecordId').value = record.id;
+      document.getElementById('editFullName').value = record.fullName || '';
+      document.getElementById('editEmail').value = record.email || '';
+      document.getElementById('editPhone').value = record.phone || '';
+      document.getElementById('editNotes').value = record.notes || '';
+
+      const editRoleSelect = document.getElementById('editRole');
+      editRoleSelect.value = record.role || '';
+      M.FormSelect.init(editRoleSelect);
+      M.updateTextFields();
+      M.textareaAutoResize(document.getElementById('editNotes'));
+      editModalInstance.open();
+    };
+
+    async function handleUpdateRecord(e) {
+      e.preventDefault();
+      const id = document.getElementById('editRecordId').value;
+      const fullName = document.getElementById('editFullName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+      const phone = document.getElementById('editPhone').value.trim();
+      const role = document.getElementById('editRole').value;
+      const notes = document.getElementById('editNotes').value.trim();
+
+      if (!id || !fullName || !email || !phone || !role) {
+        showToast('Completa todos los campos obligatorios para guardar', 'amber darken-3');
+        return;
+      }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        showToast('Escribe un correo electrónico válido', 'amber darken-3');
+        return;
+      }
+
+      const datos = new FormData();
+      datos.append('id', id);
+      datos.append('nombre', fullName);
+      datos.append('correo', email);
+      datos.append('telefono', phone);
+      datos.append('especialidad', role);
+      datos.append('notas', notes);
+
+      try {
+        const respuesta = await fetch('editar.php', { method: 'POST', body: datos });
+        const resultado = await respuesta.json();
+        if (!resultado.ok) {
+          showToast(resultado.mensaje || 'Error al actualizar el registro', 'red');
+          return;
+        }
+        editModalInstance.close();
+        await renderRecords();
+        showToast('Registro actualizado correctamente en MySQL', 'teal darken-1');
+      } catch (error) {
+        console.error(error);
+        showToast('Error de comunicación con el servidor', 'red');
+      }
+    }
+
+    window.confirmDeleteRecord = function(id) {
+      const record = currentRecords.find(item => Number(item.id) === Number(id));
+      if (!record) {
+        showToast('Registro no encontrado', 'red');
+        return;
+      }
+
+      document.getElementById('confirmModalTitle').innerText = '¿Eliminar este registro?';
+      document.getElementById('confirmModalMessage').innerHTML = `
+        Estás a punto de borrar permanentemente a <strong>${escapeHtml(String(record.fullName || ''))}</strong> de MySQL. Esta acción no se puede deshacer.
+      `;
+
+      pendingConfirmAction = async function() {
+        const datos = new FormData();
+        datos.append('id', id);
+        try {
+          const respuesta = await fetch('eliminar.php', { method: 'POST', body: datos });
+          const resultado = await respuesta.json();
+          if (!resultado.ok) {
+            showToast(resultado.mensaje || 'Error al eliminar el registro', 'red');
+            return;
+          }
+          await renderRecords();
+          showToast('Registro eliminado correctamente de MySQL', 'grey darken-3');
+        } catch (error) {
+          console.error(error);
+          showToast('Error de comunicación con el servidor', 'red');
+        }
+      };
+
+      confirmModalInstance.open();
+    };
+
+    function confirmClearAll() {
+      showToast('Por seguridad, elimina los registros individualmente desde MySQL', 'amber darken-3');
+    }
+  </script>
+</body>
+</html>
