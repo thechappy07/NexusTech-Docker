@@ -37,3 +37,5 @@ src/index_prueba.php
 **/client_secret*.json
 # Credenciales privadas de Gmail
 secretos/
+# Permitir la estructura de la base de datos
+!database/init.sql
