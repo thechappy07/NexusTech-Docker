@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+secretos/
+backups/
+*.sql
+*.tar.gz
+*.bak
+src/vendor/
+**/credentials.json
+**/gmail_token.json
