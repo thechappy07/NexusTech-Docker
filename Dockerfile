@@ -10,6 +10,10 @@ RUN apt-get update && apt-get install -y \
 
 RUN a2enmod rewrite
 
+RUN printf '<Directory /var/www/html>\nAllowOverride All\n</Directory>\n' \
+    > /etc/apache2/conf-available/nexustech.conf \
+    && a2enconf nexustech
+
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /var/www/html
