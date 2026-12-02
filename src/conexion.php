@@ -17,8 +17,8 @@ try {
         $conn->ssl_set(
             null,
             null,
-            "/etc/secrets/ca.pem",
-            null,
+		"/etc/apache2/aiven-ca.pem",            
+	    null,
             null
         );
         $conn->options(MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, true);

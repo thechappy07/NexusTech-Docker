@@ -28,4 +28,7 @@ RUN chown -R www-data:www-data /var/www/html
 
 EXPOSE 80
 
-CMD ["apache2-foreground"]
+COPY iniciar.sh /usr/local/bin/iniciar.sh
+RUN chmod +x /usr/local/bin/iniciar.sh
+
+CMD ["/usr/local/bin/iniciar.sh"]

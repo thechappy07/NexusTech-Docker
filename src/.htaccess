@@ -1,13 +1,9 @@
-<If "-f '/etc/secrets/nexustech.htpasswd'">
+<If "-f '/etc/apache2/nexustech.htpasswd'">
     AuthType Basic
     AuthName "NexusTech"
-    AuthUserFile /etc/secrets/nexustech.htpasswd
+    AuthUserFile /etc/apache2/nexustech.htpasswd
     Require valid-user
 </If>
-
-<ElseIf "reqenv('RENDER') == 'true'">
-    Require all denied
-</ElseIf>
 
 <FilesMatch "^(autorizar_gmail|oauth_callback|prueba.*)\.php$">
     Require all denied
