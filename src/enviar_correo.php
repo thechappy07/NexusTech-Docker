@@ -1,10 +1,13 @@
 <?php
 
-require_once __DIR__ . '/vendor/autoload.php';
-
 function enviarCorreoRegistro($destinatario, $nombre, $especialidad)
 {
+    if (getenv("GMAIL_ENABLED") === "false") {
+        return false;
+    }
+
     try {
+        require_once __DIR__ . '/vendor/autoload.php';
 if (!filter_var($destinatario, FILTER_VALIDATE_EMAIL)) {
     return false;
 }
